@@ -267,6 +267,7 @@ const siteCode = 'diicsacv';
         lastName: 'Apellido',
         email: 'Email',
         phone: 'Teléfono',
+        need: 'Necesidad',
         submitLead: 'Enviar datos',
         leadThanks: 'Gracias. Tus datos fueron enviados y un asesor te contactará pronto.',
         placeholder: 'Escribe tu pregunta...',
@@ -286,6 +287,7 @@ const siteCode = 'diicsacv';
         lastName: 'Last name',
         email: 'Email',
         phone: 'Phone',
+        need: 'Need',
         submitLead: 'Send details',
         leadThanks: 'Thanks. Your details were sent and an advisor will contact you soon.',
         placeholder: 'Write your question...',
@@ -314,7 +316,7 @@ const siteCode = 'diicsacv';
     let isLoading = false;
     let leadSent = false;
     let messages = [{ role: 'assistant', content: t.welcome }];
-    let lead = { firstName: '', lastName: '', email: '', phone: '' };
+    let lead = { firstName: '', lastName: '', email: '', phone: '', need: '' };
     const receivedOperatorMessages = new Set();
 
     const escapeHtml = (value) => String(value)
@@ -343,6 +345,8 @@ const siteCode = 'diicsacv';
             pageUrl: window.location.href,
             pageTitle: document.title,
             originalSource: 'DIICSA website',
+            need: lead.need,
+            necesidad: lead.need,
             ...metadata,
           },
         }),
@@ -381,6 +385,7 @@ const siteCode = 'diicsacv';
               <input required name="lastName" placeholder="${escapeHtml(t.lastName)}" value="${escapeHtml(lead.lastName)}" />
               <input required type="email" name="email" placeholder="${escapeHtml(t.email)}" value="${escapeHtml(lead.email)}" />
               <input required type="tel" name="phone" placeholder="${escapeHtml(t.phone)}" value="${escapeHtml(lead.phone)}" />
+              <input required name="need" placeholder="${escapeHtml(t.need)}" value="${escapeHtml(lead.need)}" />
               <button type="submit" ${isLoading ? 'disabled' : ''}>${escapeHtml(t.submitLead)}</button>
             </form>
           `}
@@ -412,6 +417,7 @@ const siteCode = 'diicsacv';
         lastName: form.lastName?.value || lead.lastName,
         email: form.email?.value || lead.email,
         phone: form.phone?.value || lead.phone,
+        need: form.need?.value || lead.need,
       };
     };
 
@@ -419,13 +425,13 @@ const siteCode = 'diicsacv';
       event.preventDefault();
       if (isLoading) return;
       saveLeadFields();
-      if (!lead.firstName.trim() || !lead.lastName.trim() || !lead.email.trim() || !lead.phone.trim()) return;
+      if (!lead.firstName.trim() || !lead.lastName.trim() || !lead.email.trim() || !lead.phone.trim() || !lead.need.trim()) return;
 
       isLoading = true;
       render();
       try {
         await storeChannelMessage(
-          `Lead: ${lead.firstName} ${lead.lastName} · ${lead.email} · ${lead.phone}`,
+          `Lead: ${lead.firstName} ${lead.lastName} · ${lead.email} · ${lead.phone} · ${t.need}: ${lead.need}`,
           { type: 'lead', ...lead },
         );
 
@@ -437,6 +443,7 @@ const siteCode = 'diicsacv';
             lastName: lead.lastName.trim(),
             email: lead.email.trim(),
             phone: lead.phone.trim(),
+            need: lead.need.trim(),
             source: 'Chat Olivia DIICSA',
             language: lang,
             siteCode,
