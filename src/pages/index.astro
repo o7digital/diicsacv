@@ -69,7 +69,7 @@ const about = [
 ---
 
 <SiteLayout
-  title="DIICSA - Constructora mexicana"
+  title="DIICSA | Construcción y mantenimiento en México"
   description="Constructora mexicana especializada en diseño, construcción y mantenimiento integral para proyectos industriales, comerciales y particulares."
   image={slides[0].image}
 >
@@ -81,7 +81,11 @@ const about = [
               <p>DIICSA</p>
               <div class="hero-title">
                 <img src={slide.icon} alt="" />
-                <h1>{slide.title}</h1>
+                {index === 0 ? (
+                  <h1 class="hero-heading">{slide.title}</h1>
+                ) : (
+                  <h2 class="hero-heading">{slide.title}</h2>
+                )}
               </div>
               <div class="hero-copy">
                 Estamos diseñados para respaldar las necesidades de administradores, empresas y particulares.
@@ -182,7 +186,7 @@ const about = [
     object-fit: contain;
   }
 
-  .hero-title h1 {
+  .hero-title .hero-heading {
     margin: 0;
     color: var(--blue);
     font-size: clamp(56px, 8vw, 132px);
@@ -293,6 +297,10 @@ const about = [
       flex-direction: column;
       align-items: flex-start;
       min-height: 0;
+    }
+
+    .hero-title .hero-heading {
+      font-size: clamp(36px, 9vw, 64px);
     }
 
     .hero-copy {

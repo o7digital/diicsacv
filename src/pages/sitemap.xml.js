@@ -1,7 +1,6 @@
 import { pages } from '../data/site.js';
 
-const siteUrl = 'https://diicsacv.com';
-const now = new Date().toISOString();
+const siteUrl = import.meta.env.SITE;
 
 const routes = [
   { path: '/', alternates: { es: '/', en: '/en/' } },
@@ -31,7 +30,7 @@ export function GET() {
         `<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absolute(route.alternates.es))}" />`,
       ].join('');
 
-      return `<url><loc>${escapeXml(absolute(route.path))}</loc><lastmod>${now}</lastmod>${alternates}</url>`;
+      return `<url><loc>${escapeXml(absolute(route.path))}</loc>${alternates}</url>`;
     })
     .join('');
 
