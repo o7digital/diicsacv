@@ -23,6 +23,71 @@ const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const spanishUrl = new URL(spanishHref, siteUrl).toString();
 const englishUrl = new URL(englishHref, siteUrl).toString();
 const socialImage = new URL(image || asset('2022/10/logo_diicsa.jpg'), siteUrl).toString();
+const baseKeywords = isEnglish
+  ? [
+      'Mexican construction company',
+      'construction company in Mexico',
+      'industrial construction',
+      'integral maintenance',
+      'civil works',
+      'electrical work',
+      'mechanical work',
+      'building rehabilitation',
+      'building and rehabilitation',
+      'construction services',
+      'high and medium voltage electrical work',
+      'mechanical process work',
+      'industrial maintenance',
+      'certified construction company',
+      'industrial contractor in Mexico',
+    ]
+  : [
+      'constructora mexicana',
+      'empresa constructora en México',
+      'construcción industrial',
+      'mantenimiento integral',
+      'obra civil',
+      'obra eléctrica',
+      'obra mecánica',
+      'rehabilitación de edificios',
+      'edificación y rehabilitación',
+      'servicios de construcción',
+      'obra eléctrica alta y media tensión',
+      'obra de procesos mecánica',
+      'mantenimiento industrial',
+      'constructora certificada',
+      'contratista industrial en México',
+    ];
+const localServices = isEnglish
+  ? [
+      'construction company',
+      'industrial construction',
+      'integral maintenance',
+      'civil works',
+      'high and medium voltage electrical work',
+      'mechanical process work',
+      'building rehabilitation',
+      'industrial maintenance',
+    ]
+  : [
+      'empresa constructora',
+      'construcción industrial',
+      'mantenimiento integral',
+      'obra civil',
+      'obra eléctrica en alta y media tensión',
+      'obra de procesos mecánica',
+      'rehabilitación de edificios',
+      'mantenimiento industrial',
+    ];
+const locations = isEnglish
+  ? ['Mexico City (CDMX)', 'Estado de México (State of Mexico)']
+  : ['Ciudad de México (CDMX)', 'Estado de México'];
+const footerKeywords = [
+  ...baseKeywords,
+  ...locations.flatMap((location) =>
+    localServices.map((service) => `${service} ${isEnglish ? 'in' : 'en'} ${location}`),
+  ),
+].join(', ');
 const scheduleLabel = isEnglish ? 'Monday to Friday, 8 to 17h' : 'Lunes a Viernes, 8 a 17h';
 const privacyLabel = isEnglish ? 'Privacy Notice' : 'Aviso de Privacidad';
 const footerText = isEnglish
@@ -97,6 +162,7 @@ const footerText = isEnglish
           <p>{footerText}</p>
           <a href={isEnglish ? '/en/aviso-privacidad/' : '/aviso-privacidad/'}>{privacyLabel}</a>
         </div>
+        <p class="footer-keywords">{footerKeywords}</p>
       </div>
     </footer>
   </body>
@@ -322,7 +388,7 @@ const footerText = isEnglish
   }
 
   .site-footer {
-    padding: 34px 24px;
+    padding: 34px 24px 160px;
     background: var(--blue);
     color: #fff;
   }
@@ -339,6 +405,15 @@ const footerText = isEnglish
     height: 73px;
     object-fit: contain;
     background: #fff;
+  }
+
+  .footer-keywords {
+    max-width: 1080px;
+    margin: 26px auto 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 900px) {
@@ -364,9 +439,4 @@ const footerText = isEnglish
     }
   }
 
-  @media (max-width: 600px) {
-    .site-footer {
-      padding-bottom: 160px;
-    }
-  }
 </style>
